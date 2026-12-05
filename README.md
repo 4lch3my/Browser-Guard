@@ -1,17 +1,6 @@
-# Browser-Guard
-Protect's Chrome users against ClickFix attacks.
+# 4lch3my's Browser-Guard
 
 Manifest V3 Chrome extension that blocks ClickFix / Fake CAPTCHA clipboard-hijacking attacks at `document_start` with **zero DOM polling** (`storage` + `activeTab` permissions only).
-
-## How It Works
-
-| File | Context | Role |
-| --- | --- | --- |
-| `src/interceptor.js` | `MAIN` (`document_start`, `all_frames`) | Hooks `navigator.clipboard.writeText`, `navigator.clipboard.write`, `document.execCommand('copy')`, and `DataTransfer.prototype.setData` (`copy`). Runs pre-compiled regexes (PowerShell, `mshta`, `cmd /c`, LOLBins, `curl\|sh`, `osascript`/base64-to-shell, fake CAPTCHA comment lures) with zero-width & caret de-obfuscation. Silently neutralizes matches and emits `__cfs_blocked`. |
-| `src/content.js` | `ISOLATED` (`document_start`, `all_frames`) | Syncs `chrome.storage.sync` + `chrome.storage.managed` (`forceEnabled`, `allowedDomains`) via `__cfs_config`, forwards blocks to the service worker, and renders a closed Shadow DOM toast (rule badge, payload inspector, 9s auto-dismiss) in the top frame. |
-| `src/background.js` | Service Worker | Tracks per-tab red badge counts in `chrome.storage.session` (reset on navigation), stores `totalBlocked` + a 25-entry rolling log in `chrome.storage.local`, and relays iframe blocks to frame `0`. |
-| `popup/` & `options/` | Extension UI | Auto light/dark 300px popup (global & per-site toggles, policy status, counters) and settings page (toast toggle, domain/wildcard allowlist, recent log). |
-| `schema.json` | Managed Policy | Chrome Enterprise schema for `forceEnabled` (`boolean`) and `allowedDomains` (`string[]`). |
 
 ## Install
 
@@ -29,6 +18,16 @@ Deploy via Chrome managed storage (`schema.json`). Precedence: `allowedDomains` 
   "allowedDomains": ["intranet.corp.example", "*.internal.example"]
 }
 ```
+## How It Works
+
+| File | Context | Role |
+| --- | --- | --- |
+| `src/interceptor.js` | `MAIN` (`document_start`, `all_frames`) | Hooks `navigator.clipboard.writeText`, `navigator.clipboard.write`, `document.execCommand('copy')`, and `DataTransfer.prototype.setData` (`copy`). Runs pre-compiled regexes (PowerShell, `mshta`, `cmd /c`, LOLBins, `curl\|sh`, `osascript`/base64-to-shell, fake CAPTCHA comment lures) with zero-width & caret de-obfuscation. Silently neutralizes matches and emits `__cfs_blocked`. |
+| `src/content.js` | `ISOLATED` (`document_start`, `all_frames`) | Syncs `chrome.storage.sync` + `chrome.storage.managed` (`forceEnabled`, `allowedDomains`) via `__cfs_config`, forwards blocks to the service worker, and renders a closed Shadow DOM toast (rule badge, payload inspector, 9s auto-dismiss) in the top frame. |
+| `src/background.js` | Service Worker | Tracks per-tab red badge counts in `chrome.storage.session` (reset on navigation), stores `totalBlocked` + a 25-entry rolling log in `chrome.storage.local`, and relays iframe blocks to frame `0`. |
+| `popup/` & `options/` | Extension UI | Auto light/dark 300px popup (global & per-site toggles, policy status, counters) and settings page (toast toggle, domain/wildcard allowlist, recent log). |
+| `schema.json` | Managed Policy | Chrome Enterprise schema for `forceEnabled` (`boolean`) and `allowedDomains` (`string[]`). |
+
 
 ## Quick Test
 
