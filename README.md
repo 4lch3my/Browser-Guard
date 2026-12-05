@@ -4,9 +4,11 @@ Manifest V3 Chrome extension that blocks ClickFix / Fake CAPTCHA clipboard-hijac
 
 ## Install
 
-1. Open `chrome://extensions` and enable **Developer mode**.
-2. Click **Load unpacked** and select the `clickfix-shield` folder.
-3. *(Optional)* Pin the extension to the toolbar to see per-tab red block badges.
+1. Download all data as a .zip file.
+2. Extract to a folder at Your desired location.
+3. Open `chrome://extensions` and enable **Developer mode**.
+4. Click **Load unpacked** and select the extracted folder from above.
+5. *(Optional)* Pin the extension to the toolbar to see per-tab red block badges.
 
 ### Enterprise Policy (Optional)
 
