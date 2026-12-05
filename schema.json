@@ -1,0 +1,18 @@
+{
+  "type": "object",
+  "properties": {
+    "forceEnabled": {
+      "type": "boolean",
+      "title": "Force ClickFix Shield Enabled",
+      "description": "Prevents end users from disabling ClickFix Shield globally or via personal site allowlists."
+    },
+    "allowedDomains": {
+      "type": "array",
+      "title": "Enterprise Allowed Domains",
+      "description": "Hostnames or wildcard domains (e.g., intranet.corp or *.corp.local) exempted from clipboard inspection.",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

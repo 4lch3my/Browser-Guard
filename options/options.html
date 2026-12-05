@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ClickFix Shield — Settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="page">
+    <header class="page-header">
+      <div class="brand">
+        <img src="../icons/icon-48.png" alt="ClickFix Shield" width="32" height="32" class="brand-icon">
+        <div>
+          <h1 class="page-title">ClickFix Shield Settings</h1>
+          <p class="page-subtitle">Configure clipboard hijack defense, allowlisted domains, and blocked attempt telemetry.</p>
+        </div>
+      </div>
+      <div class="total-pill">
+        <span class="total-label">Total Blocked</span>
+        <span id="totalBlockedValue" class="total-value">0</span>
+      </div>
+    </header>
+
+    <section id="enterpriseBanner" class="enterprise-banner" hidden>
+      <div class="enterprise-icon" aria-hidden="true">IT</div>
+      <div class="enterprise-body">
+        <h2 class="enterprise-title">Managed by Enterprise Policy</h2>
+        <p id="enterpriseSummary" class="enterprise-text"></p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="section-title">General &amp; Notifications</h2>
+
+      <div class="setting-row">
+        <div class="setting-info">
+          <label for="globalEnabledToggle" class="setting-label">Global Clipboard Protection</label>
+          <p id="globalEnabledHint" class="setting-desc">Inspect clipboard writes across all sites for ClickFix and Fake CAPTCHA payloads.</p>
+        </div>
+        <label class="switch">
+          <input id="globalEnabledToggle" type="checkbox">
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="setting-row">
+        <div class="setting-info">
+          <label for="showToastToggle" class="setting-label">Top-Right Blocked Notification Toast</label>
+          <p class="setting-desc">Display an interactive alert with payload inspection whenever a malicious clipboard write is neutralized.</p>
+        </div>
+        <label class="switch">
+          <input id="showToastToggle" type="checkbox">
+          <span class="slider"></span>
+        </label>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Allowlisted Sites</h2>
+          <p class="section-desc">Domains exempted from clipboard inspection. Supports exact hosts or wildcard subdomains (<code>*.corp.local</code>).</p>
+        </div>
+      </div>
+
+      <form id="allowlistForm" class="allowlist-form" novalidate>
+        <input
+          id="domainInput"
+          type="text"
+          class="domain-input"
+          placeholder="example.com or *.example.com"
+          autocomplete="off"
+          spellcheck="false"
+        >
+        <button type="submit" class="btn btn-primary">Add</button>
+      </form>
+      <p id="domainError" class="form-error" role="alert" hidden></p>
+
+      <ul id="allowlistItems" class="domain-list"></ul>
+      <p id="allowlistEmpty" class="empty-note">No user-allowlisted sites configured.</p>
+
+      <div id="enterpriseDomainsWrap" class="enterprise-domains-wrap" hidden>
+        <h3 class="sub-heading">Enterprise Policy Allowlist (Read-Only)</h3>
+        <ul id="enterpriseDomainItems" class="domain-list"></ul>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-head log-head">
+        <div>
+          <h2 class="section-title">Recent Blocked Attempts</h2>
+          <p class="section-desc">Rolling local log of the most recent neutralized clipboard payloads.</p>
+        </div>
+        <div class="log-controls">
+          <span id="logCountBadge" class="count-badge">0 / 25</span>
+          <button id="clearLogsBtn" type="button" class="btn btn-danger-ghost">Clear Log</button>
+        </div>
+      </div>
+
+      <div id="logsContainer" class="logs-list"></div>
+      <p id="logsEmpty" class="empty-note">No blocked attempts recorded yet.</p>
+    </section>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>

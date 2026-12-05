@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ClickFix Shield</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="popup">
+    <header class="header">
+      <div class="brand">
+        <img src="../icons/icon-48.png" alt="ClickFix Shield" class="brand-icon" width="24" height="24">
+        <div class="brand-text">
+          <h1 class="brand-title">ClickFix Shield</h1>
+          <span class="brand-sub">Clipboard Hijack Defense</span>
+        </div>
+      </div>
+      <span id="statusBadge" class="status-badge status-active">Active</span>
+    </header>
+
+    <section class="card controls-card">
+      <div class="control-row">
+        <div class="control-meta">
+          <span class="control-label">Global Protection</span>
+          <span id="globalHint" class="control-hint">Inspect clipboard writes</span>
+        </div>
+        <label class="switch" aria-label="Toggle global protection">
+          <input id="globalToggle" type="checkbox">
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="control-row">
+        <div class="control-meta">
+          <span class="control-label">Protect This Site</span>
+          <span id="siteHost" class="control-hint mono">—</span>
+        </div>
+        <label class="switch" aria-label="Toggle protection for this site">
+          <input id="siteToggle" type="checkbox">
+          <span class="slider"></span>
+        </label>
+      </div>
+    </section>
+
+    <div id="policyBanner" class="policy-banner policy-protected">
+      <span class="policy-dot"></span>
+      <span id="policyText">Protected by global shield</span>
+    </div>
+
+    <section class="stats-grid" aria-label="Block statistics">
+      <div class="stat-card">
+        <span class="stat-label">Total Blocked</span>
+        <span id="totalBlocked" class="stat-value">0</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">This Tab</span>
+        <span id="tabBlocked" class="stat-value">0</span>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <button id="openOptions" type="button" class="settings-btn">
+        <span>Settings &amp; Blocked Log</span>
+        <span aria-hidden="true">&#8594;</span>
+      </button>
+    </footer>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>
