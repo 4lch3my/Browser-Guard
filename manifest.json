@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "ClickFix Shield",
-  "version": "1.0.0",
-  "description": "Blocks ClickFix and Fake CAPTCHA clipboard-hijacking attacks across clipboard APIs with zero DOM polling overhead.",
+  "name": "4lch3my's BrowserGuard",
+  "version": "1.1.0",
+  "description": "Proactive local defense against ClickFix social engineering clipboard injections.",
   "permissions": [
     "storage",
     "activeTab"
